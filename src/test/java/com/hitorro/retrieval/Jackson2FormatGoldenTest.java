@@ -16,7 +16,10 @@ import java.io.*; import java.net.*; import java.nio.charset.StandardCharsets; i
  */
 class Jackson2FormatGoldenTest {
   static final Map<String, String> out = new LinkedHashMap<>();
-  static void p(String k, Object v){ out.put(k, String.valueOf(v).replace("\\","\\\\").replace("\n","\\n").replace("\r","\\r").replaceAll("\"searchTimeMs\":[0-9]+", "\"searchTimeMs\":T")); }
+  static void p(String k, Object v){ out.put(k, String.valueOf(v).replace("\\","\\\\").replace("\n","\\n").replace("\r","\\r").replaceAll("\"searchTimeMs\":[0-9]+", "\"searchTimeMs\":T")
+      // A helpful NullPointerException names the variable only when the class has debug info
+      // (s here, <parameter1> on a JVM/build without it): compare the message, not the name.
+      .replaceAll("because \"[^\"]+\" is null", "because \"<var>\" is null")); }
   static boolean jackson(Throwable t){ return t.getClass().getName().startsWith("com.fasterxml.jackson") || t.getClass().getName().startsWith("tools.jackson"); }
   static String desc(Throwable t){ String s = (t instanceof IOException ? "IOE:" : "RTE:") + (jackson(t) ? "jackson" : t.getClass().getSimpleName());
     if (!jackson(t) && t.getCause() != null) s += "<" + (jackson(t.getCause()) ? "jackson" : t.getCause().getClass().getSimpleName()) + ">"; return s; }
