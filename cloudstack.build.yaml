@@ -2,4 +2,5 @@ stack: maven-library
 commands:
   verify: mvn -B -Dmaven.repo.local="$PWD/.mvn-repo" verify
 environment:
+  capabilities: [java-21, maven]
   env: {TZ: UTC}
