@@ -62,7 +62,7 @@ A retrieval pipeline for chaining search, document fetch, enrichment, pagination
 <dependency>
     <groupId>com.hitorro</groupId>
     <artifactId>hitorro-retrieval</artifactId>
-    <version>3.0.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
@@ -72,19 +72,36 @@ This brings in `hitorro-index` (Lucene), `hitorro-kvstore` (RocksDB), `hitorro-j
 
 ## Building & Testing
 
+Jenkins `pr-check` runs the commands in [`cloudstack.build.yaml`](cloudstack.build.yaml). To run the same checks locally:
+
 ```bash
-cd hitorro-retrieval
-mvn clean install        # 40 tests across 7 test classes
+cws build run
 ```
+
+Without `cws`:
+
+```bash
+TZ=UTC mvn -B -Dmaven.repo.local="$PWD/.mvn-repo" verify
+```
+
+You need JDK 21, Maven, and network access to Maven Central and `raw.githubusercontent.com/geekychris/hitorro-maven`. No Docker, database or other service is needed. The command downloads dependencies into `.mvn-repo/` inside the checkout.
+
+The suite has 88 tests in 13 test classes:
 
 | Test Class | Tests | Coverage |
 |-----------|-------|---------|
 | `RetrievalPipelineTest` | 9 | Core pipeline execution, pagination, errors, custom stages |
 | `ContextAttributesTest` | 7 | Typed attributes, missing keys, wrong types, predefined constants |
-| `MergerTest` | 8 | ScoreMerger, FieldSortMerger, RRFMerger -- dedup, sorting, pagination, facet merging |
+| `MergerTest` | 8 | ScoreMerger, FieldSortMerger, RRFMerger: dedup, sorting, pagination, facet merging |
+| `MergePolicyTest` | 12 | Merge policy selection and behaviour |
+| `SelectTreeMergerTest` | 8 | Select-tree merging |
+| `SortCriteriaTest` | 6 | Sort criteria |
+| `SortCriteriaParserTest` | 8 | Sort criteria parsing |
 | `SearchProviderTest` | 3 | LuceneSearchProvider, CompositeSearchProvider, unavailable provider handling |
 | `StreamPipelineTest` | 3 | StreamRetriever filtering, document stream access, builder integration |
-| `SummarizationTest` | 4 | AI summary aggregate, context storage, offline AI fallback, missing query key |
+| `SummarizationTest` | 8 | AI summary aggregate, context storage, offline AI fallback, missing query key |
+| `SummaryStylesTest` | 9 | Built-in summary style catalogue |
+| `Jackson2FormatGoldenTest` | 1 | Jackson 2 wire/storage format compatibility |
 | `ClusterConfigTest` | 6 | YAML parsing, role filtering, node lookup, base URL, DNS placeholder |
 
 ---
@@ -197,7 +214,7 @@ flowchart TB
 <dependency>
     <groupId>com.hitorro</groupId>
     <artifactId>hitorro-retrieval</artifactId>
-    <version>3.0.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
